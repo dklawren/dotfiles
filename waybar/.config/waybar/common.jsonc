@@ -1,0 +1,99 @@
+{
+  "position": "top",
+  "height": 32,
+  "spacing": 4,
+  "modules-center": ["clock"],
+  "modules-right": [
+    "mpris", "custom/recording", "idle_inhibitor", "custom/nightlight", "pulseaudio", "backlight",
+    "network", "bluetooth", "battery", "custom/notification", "tray", "custom/power"
+  ],
+
+  "sway/workspaces": { "disable-scroll": false, "all-outputs": false, "format": "{name}" },
+  "sway/mode": { "format": "{}" },
+
+  "clock": {
+    "format": "{:%a %d %b  %H:%M}",
+    "tooltip-format": "<tt>{calendar}</tt>",
+    "calendar": { "mode": "month", "format": { "today": "<b><span color='#fabd2f'>{}</span></b>" } }
+  },
+
+  "mpris": {
+    "format": "{player_icon} {artist} - {title}",
+    "format-paused": "{status_icon} {artist} - {title}",
+    "player-icons": { "default": "▶", "firefox": "󰈹", "spotify": "󰓇" },
+    "status-icons": { "paused": "⏸" },
+    "title-len": 30,
+    "artist-len": 20,
+    "tooltip-format": "{player}: {artist} - {title}\n{album}",
+    "on-click": "playerctl play-pause",
+    "on-click-middle": "playerctl previous",
+    "on-click-right": "playerctl next"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "󰝟 muted",
+    "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+    "scroll-step": 5,
+    "on-click": "swayosd-client --output-volume mute-toggle",
+    "on-click-right": "pavucontrol"
+  },
+  "backlight": { "device": "intel_backlight", "format": "󰃟 {percent}%", "scroll-step": 5 },
+  "network": {
+    "format-wifi": "󰤨 {essid}",
+    "format-ethernet": "󰈀 {ipaddr}",
+    "format-disconnected": "󰤭 offline",
+    "tooltip-format": "{ifname}  {ipaddr}\n{signalStrength}%",
+    "on-click": "nm-connection-editor"
+  },
+  "bluetooth": {
+    "format": "󰂯",
+    "format-off": "󰂲",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱 {num_connections}",
+    "on-click": "blueman-manager"
+  },
+  "battery": {
+    "states": { "warning": 25, "critical": 12 },
+    "format": "{icon} {capacity}%",
+    "format-charging": "󰂄 {capacity}%",
+    "format-plugged": "󰚥 {capacity}%",
+    "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
+  },
+  "idle_inhibitor": {
+    "format": "{icon}",
+    "format-icons": { "activated": "󰅶", "deactivated": "󰾪" },
+    "tooltip-format-activated": "Idle inhibited: no dim/lock/suspend",
+    "tooltip-format-deactivated": "Idle allowed"
+  },
+  "custom/nightlight": {
+    "exec": "~/.config/sway/scripts/sway-nightlight status",
+    "return-type": "json",
+    "interval": 30,
+    "signal": 8,
+    "on-click": "~/.config/sway/scripts/sway-nightlight toggle"
+  },
+  "custom/recording": {
+    "exec": "echo '{\"text\":\"󰑊 REC\",\"class\":\"rec\"}'",
+    "exec-if": "pgrep -x wf-recorder",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 9,
+    "on-click": "~/.config/sway/scripts/sway-record"
+  },
+  "custom/notification": {
+    "tooltip": false,
+    "format": "{icon}",
+    "format-icons": {
+      "notification": "󱅫", "none": "󰂜",
+      "dnd-notification": "󰂛", "dnd-none": "󰪑"
+    },
+    "return-type": "json",
+    "exec": "swaync-client -swb",
+    "on-click": "swaync-client -t -sw",
+    "on-click-right": "swaync-client -d -sw",
+    "escape": true
+  },
+  "tray": { "icon-size": 16, "spacing": 8 },
+  "custom/power": { "format": "󰐥", "tooltip": false, "on-click": "~/.config/sway/scripts/sway-powermenu" }
+}

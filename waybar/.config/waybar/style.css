@@ -16,7 +16,7 @@ window#waybar { background: @bg; color: @fg; border-bottom: 2px solid @bg1; }
 #workspaces button:hover { background: @bg1; box-shadow: none; }
 #workspaces button.focused { color: @fg; background: @bg1; border-bottom: 2px solid @accent; }
 #workspaces button.urgent { color: @bg; background: @red; }
-#window { padding: 0 12px; color: @fg; }
+#window, #custom-window { padding: 0 12px; color: @fg; }
 #mode { padding: 0 10px; background: @yellow; color: @bg; }
 
 #clock, #mpris, #pulseaudio, #backlight, #network, #bluetooth, #battery,
