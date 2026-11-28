@@ -27,6 +27,35 @@
       environment:
         XDG_RUNTIME_DIR: "/run/user/{{ user_uid }}"
 
+    - name: Check for sway user units
+      ansible.builtin.stat:
+        path: "{{ user_home | default('/home/' ~ user_name) }}/.config/systemd/user/sway-session.target"
+      register: sway_units
+
+    - name: Sway user services
+      when: sway_units.stat.exists
+      become_user: "{{ user_name }}"
+      environment:
+        XDG_RUNTIME_DIR: "/run/user/{{ user_uid }}"
+      block:
+        - name: Disable packaged kanshi/swayidle units (replaced by sway-*.service)
+          ansible.builtin.systemd:
+            name: "{{ item }}"
+            scope: user
+            enabled: false
+          loop: [kanshi.service, swayidle.service]
+          failed_when: false
+
+        # Enabled only: they are WantedBy=sway-session.target, which sway
+        # starts itself (exec systemctl --user start sway-session.target).
+        - name: Enable sway user services
+          ansible.builtin.systemd:
+            name: "sway-{{ item }}.service"
+            scope: user
+            enabled: true
+            daemon_reload: true
+          loop: [waybar, swaync, swayosd, kanshi, swayidle, cliphist-text, cliphist-image]
+
 - name: Fedora services
   when: ansible_facts['distribution'] == 'Fedora'
   block:
