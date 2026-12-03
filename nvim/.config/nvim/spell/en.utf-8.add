@@ -15,7 +15,6 @@ cli
 url
 esm
 neovim
-homerow
 vimium
 isolatedType
 fzf

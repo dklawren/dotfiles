@@ -8,13 +8,17 @@ map({ "n", "x" }, "<Down>", "v:count == 0 ? 'gj' : 'j'", { desc = "Down", expr =
 map({ "n", "x" }, "k", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 map({ "n", "x" }, "<Up>", "v:count == 0 ? 'gk' : 'k'", { desc = "Up", expr = true, silent = true })
 
--- Go to different windows, and hand off to herdr at the edge of the vim
--- split layout so ctrl+h/j/k/l seamlessly crosses into herdr panes too.
-local function navigate_win_or_pane(wincmd_key, herdr_dir)
+-- Go to different windows, and hand off to Rex or herdr at the edge of the
+-- vim split layout so ctrl+h/j/k/l seamlessly crosses into multiplexer panes.
+local function navigate_win_or_pane(wincmd_key, dir)
 	local win_before = vim.fn.winnr()
 	vim.cmd("wincmd " .. wincmd_key)
-	if vim.fn.winnr() == win_before and vim.env.HERDR_ENV == "1" then
-		vim.fn.system("herdr pane focus --direction " .. herdr_dir .. " --current")
+	if vim.fn.winnr() == win_before then
+		if vim.env.REX_BLOCK then
+			vim.fn.system({ "rex", "focus", dir })
+		elseif vim.env.HERDR_ENV == "1" then
+			vim.fn.system("herdr pane focus --direction " .. dir .. " --current")
+		end
 	end
 end
 

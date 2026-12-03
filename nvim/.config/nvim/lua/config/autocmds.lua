@@ -165,3 +165,13 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
 		end)
 	end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+	group = augroup("vertical_help"),
+	pattern = "help",
+	callback = function()
+		vim.bo.bufhidden = "unload"
+		vim.cmd.wincmd("L")
+		vim.cmd.wincmd("=")
+	end,
+})

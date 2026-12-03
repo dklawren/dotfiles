@@ -2,21 +2,6 @@
 -- https://oxc.rs/docs/guide/usage/linter.html
 -- Install with: pnpm add -g oxlint
 
-local function oxlint_conf_mentions_typescript(root_dir)
-	local files = { ".oxlintrc.json", ".oxlintrc.jsonc" }
-	for _, file in ipairs(files) do
-		local fn = vim.fs.joinpath(root_dir, file)
-		if vim.fn.filereadable(fn) == 1 then
-			for line in io.lines(fn) do
-				if line:find("typescript") then
-					return true
-				end
-			end
-		end
-	end
-	return false
-end
-
 return {
 	cmd = function(dispatchers, config)
 		local cmd = "oxlint"
@@ -27,7 +12,7 @@ return {
 		if vim.fn.executable(cmd) == 0 then
 			cmd = "oxc_language_server"
 		end
-		return vim.lsp.rpc.start({ cmd, "--lsp", "--import-plugin", "--type-aware" }, dispatchers)
+		return vim.lsp.rpc.start({ cmd, "--lsp", "--import-plugin" }, dispatchers)
 	end,
 	filetypes = {
 		"javascript",
@@ -69,18 +54,12 @@ return {
 		-- configPath = nil,
 		-- tsConfigPath = nil,
 		-- unusedDisableDirectives = 'allow',
-		-- typeAware = false,
 		-- disableNestedConfig = false,
+		typeAware = false,
 		fixKind = "safe_fix",
 	},
 	before_init = function(init_params, config)
 		local settings = config.settings or {}
-		if settings.typeAware == nil then
-			local ok, res = pcall(oxlint_conf_mentions_typescript, config.root_dir or "")
-			if ok and res then
-				settings = vim.tbl_extend("force", settings, { typeAware = true })
-			end
-		end
 		local init_options = config.init_options or {}
 		init_options.settings = vim.tbl_extend("force", init_options.settings or {}, settings)
 		init_params.initializationOptions = init_options
