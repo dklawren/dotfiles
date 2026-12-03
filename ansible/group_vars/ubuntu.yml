@@ -102,6 +102,7 @@ apt_packages:
   - unrar
   - unzip
   - waybar
+  - wayvnc
   - wf-recorder
   - wget
   - wireplumber

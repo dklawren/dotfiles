@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Waybar: focused window ("app_id: title") of the workspace shown on one output.
+# Usage: sway-window int|ext   (int = eDP/LVDS panel, ext = any other output)
+# Prints nothing when that workspace has no windows.
+which=${1:-int}
+emit() {
+  local out ws
+  out=$(swaymsg -t get_outputs -r | jq -r --arg w "$which" '
+    [.[] | select(.active) | select((.name | test("^(eDP|LVDS)")) == ($w == "int"))][0].current_workspace // ""')
+  [ -n "$out" ] || { echo; return; }
+  swaymsg -t get_tree | jq -r --arg ws "$out" '
+    def kids: [.nodes[]?, .floating_nodes[]?];
+    first(.. | objects | select(.type? == "workspace" and .name == $ws)) as $w
+    | def leaf($n): if ($n.focus | length) == 0 then $n
+        else leaf(($n | kids[] | select(.id == $n.focus[0]))) end;
+      leaf($w) as $l
+    | if $l.type == "workspace" then ""
+      else (($l.app_id // $l.window_properties.class // "") as $a | ($l.name // "") as $t
+        | if $a == "" then $t else "\($a): \($t)" end) end
+    | gsub("&"; "&amp;") | gsub("<"; "&lt;") | .[0:60]'
+}
+emit
+swaymsg -t subscribe -m '["window","workspace"]' | while read -r _; do emit; done

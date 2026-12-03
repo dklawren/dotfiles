@@ -42,5 +42,6 @@ rpm_ostree_packages:
   - tlp
   - tlp-rdw
   - tmux
+  - wayvnc
   - zsh
   - zsh-syntax-highlighting
