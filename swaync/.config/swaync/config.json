@@ -15,7 +15,7 @@
   "fit-to-screen": false,
   "hide-on-clear": true,
   "hide-on-action": true,
-  "widgets": ["title", "dnd", "mpris", "volume", "backlight", "notifications"],
+  "widgets": ["title", "dnd", "notifications"],
   "widget-config": {
     "title": { "text": "Notifications", "clear-all-button": true, "button-text": "Clear" },
     "dnd": { "text": "Do Not Disturb" },
