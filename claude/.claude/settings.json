@@ -2,6 +2,7 @@
   "permissions": {
     "defaultMode": "auto"
   },
+  "model": "opus[1m]",
   "skillOverrides": {
     "coordinator": "off",
     "import-to-claude-code": "off",
@@ -37,7 +38,8 @@
     "humanize@claude-settings": true,
     "i-have-adhd@i-have-adhd": true,
     "paad@paad": false,
-    "simplify@claude-settings": true
+    "simplify@claude-settings": true,
+    "opentodo@opentodo": true
   },
   "extraKnownMarketplaces": {
     "claude-community": {
@@ -69,10 +71,24 @@
         "source": "github",
         "repo": "Ovid/paad"
       }
+    },
+    "opentodo": {
+      "source": {
+        "source": "github",
+        "repo": "OpenTodoApp/opentodo-claude"
+      }
     }
   },
   "promptCacheTtl": "1h",
+  "pluginConfigs": {
+    "opentodo@opentodo": {
+      "options": {
+        "server_url": "https://opentodo.davidklawrence.com"
+      }
+    }
+  },
   "skipWorkflowUsageWarning": true,
+  "theme": "dark",
   "autoMode": {
     "environment": [
       "### Org-wide",
