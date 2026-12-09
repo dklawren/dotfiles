@@ -109,6 +109,7 @@
   loop:
     - dlvhdr/gh-dash
     - github/gh-stack
+    - GitHubSecurityLab/gh-secure
   when: _gh_auth_status.rc == 0 and item not in _gh_exts.stdout
   become: true
   become_user: "{{ user_name }}"
