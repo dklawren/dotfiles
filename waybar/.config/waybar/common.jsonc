@@ -18,8 +18,8 @@
   },
 
   "mpris": {
-    "format": "{player_icon} {artist} - {title}",
-    "format-paused": "{status_icon} {artist} - {title}",
+    "format": "{player_icon}  {artist} - {title}",
+    "format-paused": "{status_icon}  {artist} - {title}",
     "player-icons": { "default": "▶", "firefox": "󰈹", "spotify": "󰓇" },
     "status-icons": { "paused": "⏸" },
     "title-len": 30,
@@ -31,18 +31,18 @@
   },
 
   "pulseaudio": {
-    "format": "{icon} {volume}%",
-    "format-muted": "󰝟 muted",
+    "format": "{icon}  {volume}%",
+    "format-muted": "󰝟  muted",
     "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
     "scroll-step": 5,
     "on-click": "swayosd-client --output-volume mute-toggle",
     "on-click-right": "pavucontrol"
   },
-  "backlight": { "device": "intel_backlight", "format": "󰃟 {percent}%", "scroll-step": 5 },
+  "backlight": { "device": "intel_backlight", "format": "󰃟  {percent}%", "scroll-step": 5 },
   "network": {
-    "format-wifi": "󰤨 {essid}",
-    "format-ethernet": "󰈀 {ipaddr}",
-    "format-disconnected": "󰤭 offline",
+    "format-wifi": "󰤨  {essid}",
+    "format-ethernet": "󰈀  {ipaddr}",
+    "format-disconnected": "󰤭  offline",
     "tooltip-format": "{ifname}  {ipaddr}\n{signalStrength}%",
     "on-click": "nm-connection-editor"
   },
@@ -50,14 +50,14 @@
     "format": "󰂯",
     "format-off": "󰂲",
     "format-disabled": "󰂲",
-    "format-connected": "󰂱 {num_connections}",
+    "format-connected": "󰂱  {num_connections}",
     "on-click": "blueman-manager"
   },
   "battery": {
     "states": { "warning": 25, "critical": 12 },
-    "format": "{icon} {capacity}%",
-    "format-charging": "󰂄 {capacity}%",
-    "format-plugged": "󰚥 {capacity}%",
+    "format": "{icon}  {capacity}%",
+    "format-charging": "󰂄  {capacity}%",
+    "format-plugged": "󰚥  {capacity}%",
     "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"]
   },
   "idle_inhibitor": {
@@ -74,7 +74,7 @@
     "on-click": "~/.config/sway/scripts/sway-nightlight toggle"
   },
   "custom/recording": {
-    "exec": "echo '{\"text\":\"󰑊 REC\",\"class\":\"rec\"}'",
+    "exec": "echo '{\"text\":\"󰑊  REC\",\"class\":\"rec\"}'",
     "exec-if": "pgrep -x wf-recorder",
     "return-type": "json",
     "interval": "once",
