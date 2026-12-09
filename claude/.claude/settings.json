@@ -27,8 +27,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "foxtail",
-    "padding": 0
+    "command": "wt list statusline --format=claude-code"
   },
   "enabledPlugins": {
     "adhd-output-style@claude-settings": true,
@@ -39,7 +38,9 @@
     "i-have-adhd@i-have-adhd": true,
     "paad@paad": false,
     "simplify@claude-settings": true,
-    "opentodo@opentodo": true
+    "opentodo@opentodo": true,
+    "ponytail@ponytail": true,
+    "worktrunk@worktrunk": true
   },
   "extraKnownMarketplaces": {
     "claude-community": {
@@ -76,6 +77,18 @@
       "source": {
         "source": "github",
         "repo": "OpenTodoApp/opentodo-claude"
+      }
+    },
+    "ponytail": {
+      "source": {
+        "source": "github",
+        "repo": "DietrichGebert/ponytail"
+      }
+    },
+    "worktrunk": {
+      "source": {
+        "source": "github",
+        "repo": "max-sixty/worktrunk"
       }
     }
   },
