@@ -25,3 +25,5 @@ include ~/.config/sway/config.d/*.conf
 # Distro defaults, if the package ships any (absent on this Ubuntu install;
 # 40-startup.conf does the dbus/systemd env export itself)
 include /etc/sway/config.d/*
+
+include ~/.config/sway/sway-things/*.conf

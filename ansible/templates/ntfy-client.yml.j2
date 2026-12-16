@@ -1,0 +1,4 @@
+# Managed by Ansible (ansible/host/ntfy.yml). Do not edit by hand.
+subscribe:
+  - topic: {{ ntfy_topic | to_json }}
+    command: 'notify-send --app-name=ntfy "$NTFY_TITLE" "$NTFY_MESSAGE"'

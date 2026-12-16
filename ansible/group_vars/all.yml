@@ -8,6 +8,16 @@ dotfiles_dir: "{{ user_home }}/.dotfiles"
 distrobox_name: fedora-45
 distrobox_image: fedora:45
 
+# ntfy client: subscribe in service mode and relay messages to swaync via notify-send.
+# Credentials are read from NTFY_USERNAME / NTFY_PASSWORD at playbook run time.
+ntfy_topic: https://ntfy.davidklawrence.com/dkl-silverbullet-notifications
+ntfy_version: "2.38.4"  # bump to upgrade the CLI
+ntfy_arch_map:
+  x86_64: amd64
+  aarch64: arm64
+  armv7l: armv7
+  armv6l: armv6
+
 flatpak_remotes:
   - name: flathub
     url: https://flathub.org/repo/flathub.flatpakrepo

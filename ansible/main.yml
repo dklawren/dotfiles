@@ -21,6 +21,9 @@
     - name: Configure services
       ansible.builtin.include_tasks: host/services.yml
 
+    - name: Install and configure ntfy client
+      ansible.builtin.include_tasks: host/ntfy.yml
+
     - name: Configure GNOME desktop
       ansible.builtin.include_tasks: host/gnome.yml
 

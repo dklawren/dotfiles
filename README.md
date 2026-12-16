@@ -133,6 +133,8 @@ connection into the `fedora` container)
 ## Notes
 
 - `ansible-playbook ansible/main.yml -K` prompts for the become (sudo) password.
+  The ntfy client task needs `NTFY_USER=username:password` in `~/.env`; the
+  user service reads that file via `EnvironmentFile`.
 - Containers use **podman**, not Docker; `docker`/`dc` aliases and
   `DOCKER_HOST` point at the podman socket.
 - On Silverblue, layering packages with `rpm-ostree` requires a reboot before

@@ -1,0 +1,97 @@
+---
+# ntfy CLI: static Go binary from the official GitHub release. In service mode
+# it subscribes to the configured topic and runs notify-send for each message;
+# swaync is the notification daemon on the Sway desktop.
+# Credentials come from NTFY_USER=user:password in ~/.env, read by the
+# systemd unit via EnvironmentFile (ntfy maps its --user flag to NTFY_USER).
+
+- name: Read ~/.env for ntfy credentials
+  ansible.builtin.slurp:
+    src: "{{ user_home }}/.env"
+  register: ntfy_env_file
+  failed_when: false
+  no_log: true
+
+- name: Require NTFY_USER in ~/.env
+  ansible.builtin.assert:
+    that:
+      - ntfy_env_file.content is defined
+      - "'NTFY_USER=' in (ntfy_env_file.content | b64decode)"
+    fail_msg: >-
+      Add NTFY_USER=username:password to ~/.env (systemd reads it via
+      EnvironmentFile), then re-run the playbook.
+
+- name: Resolve ntfy architecture
+  ansible.builtin.set_fact:
+    ntfy_arch: "{{ ntfy_arch_map[ansible_facts['architecture']] | default('amd64') }}"
+
+- name: Check installed ntfy version
+  ansible.builtin.command: ntfy --version
+  register: ntfy_installed
+  changed_when: false
+  failed_when: false
+
+- name: Install ntfy CLI
+  when: ntfy_installed.rc != 0 or ntfy_version not in ntfy_installed.stdout
+  block:
+    - name: Download ntfy release tarball
+      ansible.builtin.get_url:
+        url: "https://github.com/binwiederhier/ntfy/releases/download/v{{ ntfy_version }}/ntfy_{{ ntfy_version }}_linux_{{ ntfy_arch }}.tar.gz"
+        dest: "/tmp/ntfy_{{ ntfy_version }}_linux_{{ ntfy_arch }}.tar.gz"
+        mode: "0644"
+        use_netrc: false
+
+    - name: Extract ntfy release tarball
+      ansible.builtin.unarchive:
+        src: "/tmp/ntfy_{{ ntfy_version }}_linux_{{ ntfy_arch }}.tar.gz"
+        dest: /tmp
+        remote_src: true
+
+    - name: Install ntfy binary
+      ansible.builtin.copy:
+        src: "/tmp/ntfy_{{ ntfy_version }}_linux_{{ ntfy_arch }}/ntfy"
+        dest: /usr/local/bin/ntfy
+        mode: "0755"
+        remote_src: true
+      become: true
+
+    - name: Clean up ntfy download
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "/tmp/ntfy_{{ ntfy_version }}_linux_{{ ntfy_arch }}.tar.gz"
+        - "/tmp/ntfy_{{ ntfy_version }}_linux_{{ ntfy_arch }}"
+
+- name: Create ntfy config directory
+  ansible.builtin.file:
+    path: "{{ user_home }}/.config/ntfy"
+    state: directory
+    mode: "0700"
+
+- name: Write ntfy client config
+  ansible.builtin.template:
+    src: ntfy-client.yml.j2
+    dest: "{{ user_home }}/.config/ntfy/client.yml"
+    mode: "0600"
+
+- name: Check for ntfy user unit
+  ansible.builtin.stat:
+    path: "{{ user_home }}/.config/systemd/user/ntfy-client.service"
+  register: ntfy_unit
+
+- name: Enable and start ntfy user service
+  ansible.builtin.systemd:
+    name: ntfy-client.service
+    scope: user
+    enabled: true
+    state: started
+    daemon_reload: true
+  when: ntfy_unit.stat.exists
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ user_uid }}"
+
+- name: Warn when ntfy user unit is not stowed
+  ansible.builtin.debug:
+    msg: "ntfy-client.service is missing from ~/.config/systemd/user; run `stow .` and re-run the playbook."
+  when: not ntfy_unit.stat.exists
