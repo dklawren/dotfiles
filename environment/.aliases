@@ -12,7 +12,7 @@ alias grep='rg --color=auto'
 alias lg='lazygit'
 
 # Worktrunk (git worktrees); `wt` itself needs the shell init in .zshrc to cd
-alias wtl='wt list'
+alias wtl='wt list --full --progressive'
 alias wts='wt switch'
 alias wtc='wt switch --create'
 alias wtm='wt merge'
