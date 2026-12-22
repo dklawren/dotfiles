@@ -1,0 +1,18 @@
+[Unit]
+Description=ntfy client (desktop notifications via swaync)
+Documentation=https://docs.ntfy.sh/subscribe/cli/
+After=graphical-session.target sway-swaync.service
+Wants=sway-swaync.service
+PartOf=graphical-session.target
+ConditionEnvironment=WAYLAND_DISPLAY
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+EnvironmentFile=%h/.env
+ExecStart=/usr/local/bin/ntfy subscribe --config %h/.config/ntfy/client.yml --from-config
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=sway-session.target
