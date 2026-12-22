@@ -1,3 +1,5 @@
+include ~/.config/kanshi/sway-things.conf
+
 output "Dell Inc. DELL U2723QE FG6XK04" {
   mode 3840x2160@59.997
   scale 1.66667
