@@ -91,3 +91,11 @@
   ansible.builtin.command: chsh -s /bin/zsh {{ user_name }}
   when: "'/bin/zsh' not in _passwd_entry.stdout"
   become: true
+
+# zsh needs ZDOTDIR before it can find the stowed config. Set it in /etc because
+# the home directory, including ~/.zshenv, is shared with the host.
+- name: Point zsh at ~/.config/zsh
+  ansible.builtin.blockinfile:
+    path: /etc/zshenv
+    block: export ZDOTDIR="$HOME/.config/zsh"
+  become: true
