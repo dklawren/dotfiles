@@ -2,7 +2,7 @@
 
 Personal dotfiles managed with **GNU Stow**. A single Ansible playbook
 provisions either an **Ubuntu workstation** or a **Fedora Silverblue** host
-from scratch, then configures an identical `fedora` distrobox dev environment
+from scratch, then configures an identical Fedora distrobox dev environment
 on both.
 
 The entire desktop uses one baked-in color scheme: **Catppuccin Mocha**. There
@@ -15,8 +15,8 @@ Both targets end up with the same end state:
 - **Host**
   - User `dkl` (uid 1000) with passwordless sudo
   - A shared flatpak app list (flathub + flathub-beta + gnome-nightly remotes)
-  - A `fedora:latest` distrobox container (`fedora`)
-- **Dev** (inside the `fedora` distrobox — identical on both host OSes)
+  - A `fedora:45` distrobox container (`fedora-45`; set in `ansible/group_vars/all.yml`)
+- **Dev** (inside the Fedora distrobox — identical on both host OSes)
   - dnf dev packages (cargo, gh, neovim, zsh, stow, podman-docker, yazi, …)
   - rustup + cargo tools (zoxide, eza, worktrunk, perl-lsp, foxtail, stylua)
   - opencode, Linuxbrew, nvm/node + global `neovim`, gh extensions (gh-dash,
@@ -61,7 +61,7 @@ Per-distro host differences:
    ```
 6. Verify:
    ```bash
-   distrobox enter fedora
+   distrobox enter fedora-45
    zsh --version && starship --version
    ```
 
@@ -90,7 +90,7 @@ Per-distro host differences:
    ```
 6. Verify:
    ```bash
-   distrobox enter fedora
+   distrobox enter fedora-45
    docker --version      # docker-ce, layered on the host
    ```
 
@@ -106,11 +106,11 @@ Entry point: `ansible/main.yml` — two plays.
 3. `host/services.yml` — enable-linger; Ubuntu ufw/local-RTC/syncthing, Fedora
    docker/syncthing/onedrive
 4. `host/flatpaks.yml` — flatpak remotes + shared app list (as `dkl`)
-5. `host/distrobox.yml` — create + start the `fedora` container if absent
+5. `host/distrobox.yml` — create + start the Fedora container if absent
 6. Reboot warning when Silverblue layered new packages
 
 **Play 2 — provision dev environment** (`devbox` inventory group, podman
-connection into the `fedora` container)
+connection into the Fedora container)
 1. `dev/bootstrap.yml` — `dnf install python3 python3-pip` (needed for the podman connection)
 2. `dev/packages.yml` — dnf speed-up, repos (copr lazygit/act-cli/yazi,
    hashicorp, google-cloud), dev package list, `distrobox-host-exec` symlinks

@@ -10,6 +10,7 @@ all:
     devbox:
       hosts:
         fedora:
+          ansible_host: "{{ distrobox_name }}"
           ansible_connection: containers.podman.podman
           ansible_user: root
           ansible_become_method: su
